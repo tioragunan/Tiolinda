@@ -1,0 +1,1 @@
+import {json} from './common.js';export async function onRequestGet({env}){try{const r=await env.DB.prepare("SELECT id,nama,ucapan,created_at FROM rsvp WHERE visible=1 AND ucapan<>'' ORDER BY id DESC LIMIT 200").all();return json(r.results)}catch{return json({error:'Database belum tersedia'},500)}}

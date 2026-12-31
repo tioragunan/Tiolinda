@@ -1,0 +1,5 @@
+UNDANGAN DIGITAL TIO & LINDA — DARK ELEGANT
+
+Upload seluruh folder ini ke Netlify Drop untuk deploy.
+Semua jadwal, lokasi, form RSVP, Wedding Gift, musik, dan fungsi undangan dipertahankan dari file mentahan.
+Foto menggunakan file asli yang dikirim, tanpa edit wajah atau manipulasi gambar.

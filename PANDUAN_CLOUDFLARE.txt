@@ -1,0 +1,10 @@
+DEPLOY CLOUDFLARE PAGES + D1
+1. Buat database D1 bernama wedding-rsvp.
+2. Jalankan isi schema.sql lewat D1 Console (atau wrangler d1 execute wedding-rsvp --remote --file=./schema.sql).
+3. Upload proyek ke GitHub/GitLab. Di Cloudflare Pages pilih Connect to Git, framework None, build command kosong, output directory / (root).
+4. Pages Settings > Functions > D1 bindings: variable DB, database wedding-rsvp. Redeploy jika diperlukan.
+5. Settings > Environment variables: ADMIN_PASSWORD, isi password acak panjang. Set Production dan redeploy.
+6. Buka /admin.html untuk login. Undangan /index.html. Riwayat publik refresh setiap 5 detik, bukan WebSocket.
+Jangan gunakan static Direct Upload tanpa build untuk Pages Functions; gunakan integrasi Git.
+Uji submit, admin, dan history setelah deploy. Jangan gunakan password contoh.
+Batasi spam dengan Turnstile/rate limiting sebelum publikasi luas. History publik tampil otomatis; sembunyikan ucapan jika diperlukan.

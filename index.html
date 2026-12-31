@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#68786d">
+  <title>Tio & Linda — Undangan Pernikahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#071321;--navy-2:#0d2035;--navy-3:#142b43;--gold:#d8bd86;--gold-soft:#f0dfb8;--cream:#f6f0e5;--ink:#e9e1d3;--muted:#b9b2a7;--line:#b99a62}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:20px}
+    body{margin:0;background:var(--navy);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+    .cover{min-height:100svh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#203b58 0%,#0b1a2b 48%,#050c16 100%);position:relative;isolation:isolate}
+    .cover:before,.cover:after{content:"";position:absolute;inset:18px;border:1px solid #c5a66c55;pointer-events:none;z-index:-1}
+    .cover:after{inset:25px;border-color:#c5a66c22}
+    .cover-card{width:min(100%,460px);position:relative;overflow:hidden;border:1px solid var(--gold);border-radius:4px;box-shadow:0 24px 80px #0009;background:#091727}
+    .cover-card img{display:block;width:100%;height:auto}
+    .open-wrap{position:absolute;bottom:22px;left:0;right:0;text-align:center}
+    .guest-greeting{position:absolute;left:12px;right:12px;bottom:78px;text-align:center;padding:10px 12px;border:1px solid #d8bd8680;border-radius:4px;background:#071321e8;color:var(--cream);font:500 12px Manrope;letter-spacing:.5px;text-shadow:0 1px 2px #0005}
+    .guest-greeting strong{display:block;font-size:15px;margin-top:3px;color:var(--gold-soft)}
+    .invitee-line{font-size:12px;letter-spacing:.5px;margin:14px auto 0;color:var(--cream)}
+    .open-btn,.pill{border:1px solid var(--gold);border-radius:2px;background:linear-gradient(135deg,#ead6a8,#b18d50);color:#101a26;padding:13px 25px;font:600 11px Manrope;letter-spacing:1.7px;text-transform:uppercase;box-shadow:0 7px 22px #0005;cursor:pointer;transition:transform .2s,filter .2s}
+    .open-btn:hover,.pill:hover{transform:translateY(-2px);filter:brightness(1.07)}
+    main{display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#122b44 0%,var(--navy) 45%)}
+    .main-hero{background:linear-gradient(145deg,#142d47,#071321 72%);padding:76px 20px 62px;text-align:center;color:var(--cream);border-bottom:1px solid #b99a624d;position:relative}
+    .main-hero:after{content:"";display:block;width:110px;height:1px;background:var(--gold);margin:28px auto 0;box-shadow:0 5px 0 #b99a6244}
+    .eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:10px;color:var(--gold-soft)}
+    .script{font-family:"Great Vibes",cursive;font-size:clamp(54px,13vw,86px);line-height:1.12;margin:14px 0;color:var(--gold-soft);text-shadow:0 4px 20px #0008}
+    .date{font-family:"Cormorant Garamond",serif;font-size:27px;letter-spacing:1px;color:var(--gold-soft)}
+    section{padding:62px 20px;max-width:780px;margin:auto;text-align:center}
+    h2{font:500 36px "Cormorant Garamond",serif;margin:0 0 18px;color:var(--gold-soft)}
+    h2:after{content:"";display:block;width:66px;height:1px;background:var(--gold);margin:13px auto 0;opacity:.8}
+    p{font-size:13px;line-height:1.95;margin:12px auto;max-width:610px;color:#e2ded7}
+    .photo{width:min(100%,430px);height:auto;border:1px solid var(--gold);padding:6px;background:#0b1a2a;box-shadow:0 16px 42px #0007}
+    .story{background:linear-gradient(135deg,#0e2237,#071321);padding:58px 20px;border-top:1px solid #b99a6233;border-bottom:1px solid #b99a6233}
+    .story img{width:min(100%,520px);height:auto;border:1px solid var(--gold);padding:5px;background:#0b1a2a;box-shadow:0 15px 40px #0008}
+    .profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px auto 0;max-width:660px}
+    .profile-card{padding:9px;border:1px solid #b99a6280;background:linear-gradient(145deg,#122941,#081523);box-shadow:0 14px 35px #0005}
+    .profile-card img{display:block;width:100%;height:auto;border:1px solid #d8bd8655}
+    .event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}
+    .event{background:linear-gradient(145deg,#122940,#0a1929);border:1px solid #b99a6280;padding:25px 14px;box-shadow:0 12px 28px #0003}
+    .event h3{font:500 25px "Cormorant Garamond",serif;margin:0 0 12px;color:var(--gold-soft)}
+    .muted{font-size:12px;color:var(--muted)}
+    .pill{display:inline-block;text-decoration:none;margin-top:15px;background:linear-gradient(135deg,#ead6a8,#b18d50);color:#101a26}
+    .button{display:inline-block;margin-top:15px;padding:12px 20px;border:1px solid var(--gold);border-radius:2px;color:var(--gold-soft);text-decoration:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;transition:background .2s,color .2s}
+    .button:hover{background:var(--gold);color:var(--navy)}
+    footer{background:#050d17;color:var(--gold-soft);padding:42px 20px;text-align:center;font-family:"Cormorant Garamond",serif;font-size:27px;border-top:1px solid #b99a6255}
+    .note{font-size:11px;color:var(--muted);margin-top:18px}
+    .rsvp-form{max-width:480px;margin:25px auto 0;text-align:left;display:grid;gap:14px}
+    .rsvp-form label{display:grid;gap:7px;font-size:12px;font-weight:600;color:var(--gold-soft)}
+    .rsvp-form input,.rsvp-form select,.rsvp-form textarea{width:100%;padding:13px;border:1px solid #92794e;border-radius:2px;background:#0b1a2a;color:var(--cream);font:14px Manrope}
+    .rsvp-form input::placeholder,.rsvp-form textarea::placeholder{color:#a9a39a}
+    .rsvp-form textarea{resize:vertical}
+    .rsvp-form button{justify-self:center}
+    .music-btn{position:fixed;right:16px;bottom:16px;z-index:20;border:1px solid var(--gold);border-radius:2px;background:#0c2034ed;color:var(--gold-soft);padding:12px 16px;font:600 11px Manrope;letter-spacing:.7px;box-shadow:0 5px 18px #0005;cursor:pointer;display:none;backdrop-filter:blur(8px)}
+    @media(max-width:520px){.event-grid{grid-template-columns:1fr}.profiles{grid-template-columns:1fr;max-width:420px}.cover{padding:12px}.open-wrap{bottom:14px}section{padding:52px 18px}.story{padding:50px 16px}}
+
+    /* Shared backdrop: no hard color seams between sections */
+    body{background:#071321}
+    main{position:relative;isolation:isolate;background:linear-gradient(180deg,#102941 0%,#0a1b2d 24%,#071321 48%,#10263b 72%,#071321 100%)}
+    .main-hero,.story,footer{background:transparent;border:0}
+    .main-hero{padding-top:76px}
+    .main-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#28476677,transparent 75%)}
+    footer{padding-top:70px}
+    .cover{transition:opacity .65s ease,transform .65s ease}
+    .cover.is-leaving{opacity:0;transform:scale(1.025);pointer-events:none}
+    .cover-card{animation:coverIn 1.2s ease both}
+    @keyframes coverIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    main.is-opening{animation:mainIn 1s ease both}
+    @keyframes mainIn{from{opacity:0}to{opacity:1}}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,.61,.36,1)}
+    .reveal.visible{opacity:1;transform:none}
+    .main-hero .reveal:nth-child(2){transition-delay:.15s}
+    .main-hero .reveal:nth-child(3){transition-delay:.3s}
+    .main-hero .reveal:nth-child(4){transition-delay:.45s}
+    .script{display:block}
+    .petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:12;display:none}
+    body.invitation-open .petals{display:block}
+    .petal{position:absolute;top:-24px;left:var(--x);width:var(--w);height:calc(var(--w)*.72);border-radius:85% 12% 85% 15%;background:linear-gradient(135deg,#f4e5ce,#caa883 55%,#f6e8d8);opacity:0;animation:petalFall var(--d) linear var(--delay) infinite;filter:drop-shadow(0 0 3px #d8bd8655)}
+    @keyframes petalFall{0%{transform:translate3d(0,-3vh,0) rotate(0deg);opacity:0}10%{opacity:var(--o)}40%{transform:translate3d(var(--s),40vh,0) rotate(160deg)}75%{opacity:var(--o)}100%{transform:translate3d(calc(var(--s)*-.5),110vh,0) rotate(360deg);opacity:0}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.petals{display:none!important}}
+
+  #wishes{max-width:520px;margin:36px auto;text-align:left}#wishes h3{text-align:center} .wish{padding:15px;margin:12px 0;background:#ffffff0a;border:1px solid #d4b47855;border-radius:12px;overflow-wrap:anywhere}.wish time{display:block;opacity:.65;font-size:12px}#moreWishes{display:block;margin:auto}#moreWishes[hidden]{display:none}</style>
+</head>
+<body>
+  <div class="cover" id="cover">
+    <div class="cover-card">
+      <img src="assets/cover-tio-linda.jpg" alt="Tio dan Linda — Undangan Pernikahan">
+      <div class="guest-greeting">Kepada Yth.<strong id="guestNameCover">Tamu Undangan</strong></div>
+      <div class="open-wrap"><button class="open-btn" onclick="openInvitation()">Buka Undangan</button></div>
+    </div>
+  </div>
+
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <main id="invitation">
+    <header class="main-hero">
+      <div class="eyebrow">The Wedding of</div>
+      <div class="script">Tio &amp; Linda</div>
+      <p class="invitee-line">Kepada Yth.<br><strong id="guestNameMain">Tamu Undangan</strong></p>
+      <p>Dengan penuh rasa syukur, kami mengundang Anda untuk menjadi bagian dari hari bahagia kami.</p>
+    </header>
+
+    <section>
+      <h2>Dengan penuh kebahagiaan</h2>
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <img class="photo" src="assets/cover-tio-linda.jpg" alt="Foto Tio dan Linda">
+    </section>
+
+    <div class="story">
+      <section style="padding:0">
+        <h2>Our Love Story</h2>
+        <img src="assets/love-story.jpg" alt="Kisah perjalanan cinta Tio dan Linda">
+        <p class="note">Kisah cinta Tio &amp; Linda</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>Mempelai</h2>
+      <div class="profiles">
+        <div class="profile-card"><img src="assets/tio.jpg" alt="Foto mempelai pria Tio"></div>
+        <div class="profile-card"><img src="assets/linda.jpg" alt="Foto mempelai wanita Linda"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Waktu Acara</h2>
+      <p class="date">Sabtu, 16 Januari 2027</p>
+      <div class="event-grid">
+        <div class="event"><h3>Akad Nikah</h3><p class="muted">Kamis, 14 Januari 2027</p><p class="muted">Pukul 08.00 WIB</p></div>
+        <div class="event"><h3>Resepsi</h3><p class="muted">Sabtu, 16 Januari 2027</p><p class="muted">Pukul 12.00–17.00 WIB</p></div>
+      </div>
+      
+    </section>
+
+    <section>
+      <h2>Lokasi Acara</h2>
+      <p>Jln. Bambu Wulung 1 No. 65<br>RT 06 / RW 05</p>
+      <a class="button" href="https://maps.app.goo.gl/4Ggsm3kikCp22Gv98" target="_blank" rel="noopener noreferrer">Buka Lokasi di Google Maps</a>
+    </section>
+
+    <section>
+      <h2>RSVP &amp; Ucapan</h2>
+      <p>Mohon isi konfirmasi kehadiran dan tuliskan doa untuk Tio &amp; Linda.</p>
+      <form name="rsvp-tio-linda" method="POST" class="rsvp-form">
+        
+        <p style="display:none"><label>Jangan isi bagian ini: <input name="bot-field"></label></p>
+        <label>Nama tamu
+          <input type="text" name="nama" placeholder="Nama Anda" required>
+        </label>
+        <label>Konfirmasi kehadiran
+          <select name="kehadiran" required>
+            <option value="">Pilih konfirmasi</option>
+            <option>Hadir</option>
+            <option>Belum bisa hadir</option>
+          </select>
+        </label>
+        <label>Jumlah tamu
+          <select name="jumlah_tamu">
+            <option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option><option>5 orang atau lebih</option>
+          </select>
+        </label>
+        <label>Ucapan &amp; doa
+          <textarea name="ucapan" rows="4" placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."></textarea>
+        </label>
+        <button class="pill" type="submit">Kirim RSVP &amp; Ucapan</button>
+      </form><p id="rsvpStatus" aria-live="polite"></p><div id="wishes"><h3>Ucapan &amp; Doa</h3><p id="wishStatus" aria-live="polite">Memuat ucapan…</p><div id="wishList"></div><button type="button" class="pill" id="moreWishes" hidden>Lihat lebih banyak</button></div>
+      
+    </section>
+
+    <section>
+      <h2>Wedding Gift</h2>
+      <p>Doa restu Anda merupakan hadiah terindah bagi kami.</p>
+      <div class="event" style="max-width:360px;margin:22px auto">
+        <h3>Bank BCA</h3>
+        <p style="font-size:20px;letter-spacing:1px;font-weight:600">6871914602</p>
+        <p class="muted">ACHMAD TIORIGAN</p>
+        <button class="pill" type="button" onclick="copyAccount()">Salin Nomor Rekening</button>
+        <p id="copyStatus" class="note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer>
+      Tio &amp; Linda
+      <div style="font:11px Manrope;letter-spacing:2px;margin-top:12px">16 • 01 • 2027</div>
+    </footer>
+  </main>
+  <audio id="bgMusic" src="assets/piano-happiness.m4a" preload="auto" loop></audio>
+  <button class="music-btn" id="musicToggle" onclick="toggleMusic()" aria-label="Putar atau jeda musik">♫ Musik: ON</button>
+  <script>
+    function setGuestName(){
+      const params = new URLSearchParams(window.location.search);
+      const rawName = params.get('to');
+      const guestName = rawName ? rawName.trim().replace(/\\s+/g, ' ') : '';
+      const displayName = guestName || 'Tamu Undangan';
+      document.getElementById('guestNameCover').textContent = displayName;
+      document.getElementById('guestNameMain').textContent = displayName;
+    }
+    setGuestName();
+
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const petals = document.getElementById('petals');
+    for(let i=0;i<16;i++){
+      const p=document.createElement('span');
+      p.className='petal';
+      p.style.setProperty('--x',Math.random()*100+'%');
+      p.style.setProperty('--w',(7+Math.random()*8)+'px');
+      p.style.setProperty('--d',(12+Math.random()*10)+'s');
+      p.style.setProperty('--delay',(-Math.random()*20)+'s');
+      p.style.setProperty('--s',(-55+Math.random()*110)+'px');
+      p.style.setProperty('--o',(.25+Math.random()*.4).toFixed(2));
+      petals.appendChild(p);
+    }
+    const targets=document.querySelectorAll('#invitation h2, #invitation .photo, #invitation .story img, #invitation .note, #invitation .profile-card, #invitation .event, #invitation .button, #invitation .rsvp-form, #invitation footer, .main-hero > *');
+    targets.forEach(el=>el.classList.add('reveal'));
+    const observer='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -30px 0px'}) : null;
+    if(observer) targets.forEach(el=>observer.observe(el)); else targets.forEach(el=>el.classList.add('visible'));
+    let opened=false;
+    function openInvitation(){
+      if(opened)return;
+      opened=true;
+      const cover=document.getElementById('cover');
+      const main=document.getElementById('invitation');
+      const music=document.getElementById('bgMusic');
+      const toggle=document.getElementById('musicToggle');
+      music.volume=0.45;
+      music.play().then(()=>{toggle.textContent='♫ Musik: ON';}).catch(()=>{toggle.textContent='♫ Putar Musik';});
+      cover.classList.add('is-leaving');
+      setTimeout(()=>{
+        cover.style.display='none';
+        main.style.display='block';
+        main.classList.add('is-opening');
+        document.body.classList.add('invitation-open');
+        window.scrollTo(0,0);
+        toggle.style.display='block';
+      },reduced.matches?0:650);
+    }
+    function copyAccount(){
+      navigator.clipboard.writeText('6871914602').then(() => {
+        document.getElementById('copyStatus').textContent = 'Nomor rekening berhasil disalin.';
+      }).catch(() => {
+        document.getElementById('copyStatus').textContent = 'Silakan salin nomor rekening: 6871914602';
+      });
+    }
+    function toggleMusic(){
+      const music = document.getElementById('bgMusic');
+      const toggle = document.getElementById('musicToggle');
+      if (music.paused) { music.play().then(() => { toggle.textContent = '♫ Musik: ON'; }); }
+      else { music.pause(); toggle.textContent = '♫ Musik: OFF'; }
+    }
+  </script>
+<script>
+const form=document.querySelector('.rsvp-form'), status=document.querySelector('#rsvpStatus'), list=document.querySelector('#wishList'), ws=document.querySelector('#wishStatus'), more=document.querySelector('#moreWishes');
+let wishes=[], shown=10;
+function render(){list.replaceChildren(); wishes.slice(0,shown).forEach(w=>{const card=document.createElement('article');card.className='wish';const name=document.createElement('strong');name.textContent=w.nama;const msg=document.createElement('p');msg.textContent=w.ucapan;const time=document.createElement('time');time.textContent=new Date(w.created_at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});card.append(name,msg,time);list.append(card)});more.hidden=shown>=wishes.length;ws.textContent=wishes.length?'': 'Belum ada ucapan. Jadilah yang pertama!';}
+async function refresh(){try{const r=await fetch('/api/wishes',{cache:'no-store'});if(!r.ok)throw Error();wishes=await r.json();render()}catch{ws.textContent='Ucapan belum bisa dimuat.'}}
+more.onclick=()=>{shown+=10;render()};
+form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button[type=submit]');b.disabled=true;status.textContent='Mengirim…';try{const r=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});const d=await r.json();if(!r.ok)throw Error(d.error);status.textContent='Terima kasih! RSVP berhasil dikirim.';form.reset();await refresh()}catch(err){status.textContent=err.message||'Gagal mengirim, silakan coba lagi.'}finally{b.disabled=false}});
+refresh();setInterval(()=>{if(!document.hidden)refresh()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+</script></body>
+</html>
